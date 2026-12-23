@@ -309,3 +309,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* worn screenprint: ink drops out of the type, bands and mark */
 .statement-title,.statement-mark,.statement-eyebrow,.statement-btn{-webkit-mask:url("distress.svg") 0 0/600px 600px;mask:url("distress.svg") 0 0/600px 600px}
 .statement-mark{-webkit-mask-size:900px 900px;mask-size:900px 900px}
+/* sign-up cards: black frames with alternating red and black offsets */
+.signup-card{box-shadow:8px 8px 0 var(--accent)}
+.signup-card:nth-child(even){box-shadow:8px 8px 0 var(--ink)}
+.signup-card h3{text-transform:uppercase}

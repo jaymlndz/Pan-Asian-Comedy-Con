@@ -1,0 +1,21 @@
+{%- comment -%} Sign-up links: one card per form (Google Forms etc.). A card shows once its link is filled in; with no links the section stays hidden. {%- endcomment -%}
+{%- assign b = include.block -%}
+{%- capture cards -%}
+  {%- for f in b.forms %}{% if f.link and f.link != "" %}
+    <article class="signup-card">
+      <h3>{{ f.title }}</h3>
+      {% if f.text and f.text != "" %}<p>{{ f.text }}</p>{% endif %}
+      <a class="btn" href="{% if f.link contains '://' %}{{ f.link }}{% else %}{{ f.link | relative_url }}{% endif %}"{% if f.link contains '://' %} target="_blank" rel="noopener"{% endif %} aria-label="{{ f.button_text | default: 'Apply' | escape }}: {{ f.title | escape }}">{{ f.button_text | default: "Apply" }} <span class="arr">→</span></a>
+    </article>
+  {%- endif %}{% endfor -%}
+{%- endcapture -%}
+{%- if cards contains "signup-card" -%}
+<section class="section"{% if b.anchor and b.anchor != "" %} id="{{ b.anchor }}"{% endif %}>
+  {% include section-head.html block=b %}
+  {% if b.intro and b.intro != "" %}<p class="block-intro prose">{{ b.intro }}</p>{% endif %}
+  <div class="signup">{{ cards }}
+  </div>
+</section>
+{%- else -%}
+<!-- Sign-up links section hidden: no form links yet -->
+{%- endif -%}

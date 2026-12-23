@@ -103,6 +103,11 @@ content:
         - name: link
           label: Link (optional)
           type: string
+      - name: show_facts
+        label: Show the info bar
+        type: boolean
+        default: true
+        description: Untick to hide the info bar without deleting what is in it. An item that links to a switched-off page hides by itself.
       - name: anchor
         label: Link name
         type: string
@@ -320,6 +325,44 @@ content:
       - name: anchor
         label: Link name (for /#name links in the menu)
         type: string
+      - name: hidden
+        label: Hide this section
+        type: boolean
+        default: false
+    - name: signup
+      label: Sign-up links (cards that open Google Forms etc.)
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+        default: Get involved
+      - name: intro
+        label: Intro text (optional)
+        type: text
+      - name: forms
+        label: Forms (drag to reorder)
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title (e.g. Apply to perform)
+          type: string
+        - name: text
+          label: Short text (optional)
+          type: text
+        - name: button_text
+          label: Button text
+          type: string
+          default: Apply
+        - name: link
+          label: Form link
+          type: string
+          description: Paste the full link, e.g. https://forms.gle/... The card stays hidden until this is filled in.
+      - name: anchor
+        label: Link name (for /#name links in the menu)
+        type: string
+        default: apply
+        description: Lowercase, no spaces. With "apply", the menu button can point to /#apply.
       - name: hidden
         label: Hide this section
         type: boolean
@@ -962,10 +1005,23 @@ content:
     label: Page background (paper) color
     type: string
     description: 'Default #F4F1EA (newsprint). Use #FFFFFF for plain white.'
+  - name: show_empty_home_sections
+    label: Show empty sections on the home page
+    type: boolean
+    default: false
+    description: Off, a home page section with nothing in it (no shows, no passes...) disappears until you add something. On, it shows its heading and the "coming soon" text.
+  - name: show_ticker
+    label: Show the scrolling tape on the home banner
+    type: boolean
+    default: true
   - name: ticker
     label: Scrolling tape on the home banner
     type: string
     list: true
+  - name: show_nav_button
+    label: Show the red menu button
+    type: boolean
+    default: true
   - name: nav_button_text
     label: Menu button text (e.g. Get passes)
     type: string
