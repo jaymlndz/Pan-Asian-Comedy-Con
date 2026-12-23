@@ -33,6 +33,9 @@ Every **Save** publishes. GitHub rebuilds the site and it's live in about a minu
 | Change the menu, footer, or day colors | **Site settings**. |
 | Re-theme the whole site | **Site settings → Theme color**: paste a hex code (like `#D7263D`). Every accent, button and the red offsets follow it. If the new color is light, set *Text color on top of the theme color* to `#000000`. |
 | Change the paper color | **Site settings → Page background (paper) color**. `#FFFFFF` gives plain white; the grain stays. |
+| Hide the scrolling tape or the red menu button | **Site settings** → untick *Show the scrolling tape on the home banner* / *Show the red menu button*. |
+| Hide the info bar under the home banner | **Pages → Home → Hero banner** → untick *Show the info bar*. Items that link to a switched-off page hide by themselves. |
+| Link to sign-up forms | **Pages → Home → Sections → +** → *Sign-up links*. Add one entry per form and paste its link. To send the red menu button there, set its text to `Apply` and its link to `/#apply`. |
 | Change the scrolling tape on the home banner, or the red menu button | **Site settings → Scrolling tape** / **Menu button**. |
 | Change the info bar under the home banner | **Pages → Home → Hero banner → Info bar**. |
 | Upload photos | Use the image field's picker, or the **Graphics / Headshots / Uploads** media folders. |
@@ -57,11 +60,13 @@ Open **Pages** → pick a page → **Sections**. Each section is a block:
 - **Gallery** – photos that open full size.
 - **Sponsor logos** – logos with company names.
 - **Call to action button** – a heading, a line of text and one big button (e.g. GoFundMe). Hidden until the link is filled in.
+- **Sign-up links** – one card per form (title, short text, button). Paste a Google Forms link in each; a card stays hidden until it has a link.
 - **Contact details** – email plus any other links (Instagram, etc.).
 - **Press and news list** – newest first; set *How many to show* for a short list.
 - **Text** – free text with links and formatting.
 
 Drag sections to reorder, use **+** to add one, the trash icon to remove one, or tick **Hide this section** to switch it off for now.
+On the home page, a section with nothing in it (no shows, no passes…) disappears by itself and comes back when you add something. To show its "coming soon" text instead, tick **Site settings → Show empty sections on the home page**.
 *Link name* lets the menu jump to a section: a section with link name `shows` is reached by `/#shows`.
 
 ## Add a new page
@@ -70,7 +75,7 @@ Drag sections to reorder, use **+** to add one, the trash icon to remove one, or
 ## When something looks wrong
 1. **Undo it.** On GitHub open the repo → **Commits**. Each save is one line. Open the bad one and click **Revert** (or re-edit the entry in Pages CMS).
 2. **The site didn't update.** On GitHub open the **Actions** tab. A red ✗ means the last save broke the build; click it to read the message. Usually it's a typo in a field. Fix or revert it and the site rebuilds.
-3. **A section is missing.** Check *Hide this section* on the page and *Show on site* on the entry. For People, check the person has the right *Category*.
+3. **A section is missing.** On the home page, empty sections are left out. Otherwise check *Hide this section* on the page and *Show on site* on the entry. For People, check the person has the right *Category*.
 4. **The schedule order is off.** Check the start time is written like `7:30 PM`, and the event has a *Day*.
 
 ## Where things live (for whoever helps you)

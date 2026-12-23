@@ -4,14 +4,23 @@ layout: default
 {%- comment -%}
   Renders a page's sections, top to bottom, in the order set in the CMS.
   Each section's "type" picks a template in _includes/blocks/.
+  On the home page, a list with nothing in it is left out, heading and all
+  (Site settings: "Show empty sections on the home page" brings them back).
   A section with an unknown type is skipped (with a note in the page source) instead of breaking the build.
 {%- endcomment -%}
-{%- assign known = "hero,carousel,passes,events,schedule,people,sponsors,text,cta,contact,press,gallery,workshops,posters,feature,schedule_image" | split: "," -%}
+{%- assign known = "hero,carousel,passes,events,schedule,people,sponsors,text,cta,contact,press,gallery,workshops,posters,feature,schedule_image,signup" | split: "," -%}
+{%- assign drop_empty = false -%}
+{%- if page.permalink == "/" and site.data.settings.show_empty_home_sections != true -%}{%- assign drop_empty = true -%}{%- endif -%}
 {%- for block in page.sections -%}
   {%- if block.hidden -%}{%- continue -%}{%- endif -%}
   {%- if known contains block.type -%}
+    {%- capture block_html %}{% include blocks/{{ block.type }}.html block=block %}{% endcapture -%}
+    {%- if drop_empty and block_html contains 'class="block-empty"' -%}
+<!-- Left out an empty section: {{ block.type }} -->
+      {%- continue -%}
+    {%- endif -%}
 <!-- ===== {{ block.type | upcase }}{% if block.heading %}: {{ block.heading }}{% endif %} ===== -->
-<div class="block block-{{ block.type }}">{% include blocks/{{ block.type }}.html block=block %}</div>
+<div class="block block-{{ block.type }}">{{ block_html }}</div>
   {%- else -%}
 <!-- Skipped a section with unknown type "{{ block.type }}" -->
   {%- endif -%}

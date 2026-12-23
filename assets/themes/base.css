@@ -412,3 +412,11 @@ a.poster-link:hover .poster-art img{transform:scale(1.04)}
 /* panels/workshops opened from a poster: clear the sticky nav and flag the one you came for */
 .workshop,.sched-row{scroll-margin-top:120px}
 .workshop:target,.sched-row:target{outline:3px solid var(--accent);outline-offset:12px}
+
+/* ---------- Sign-up links ---------- */
+.signup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.signup-card{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:28px;border:var(--bw) solid var(--ink);border-radius:var(--radius)}
+.signup-card h3{font-size:var(--fs-h3)}
+.signup-card .btn{margin-top:auto}
+/* menu switched off entirely: keep the red button on the right */
+.brand+.nav-cta{margin-left:auto}

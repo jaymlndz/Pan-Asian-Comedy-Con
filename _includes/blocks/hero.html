@@ -32,14 +32,19 @@
       {% if b.button_text %}<a class="btn" href="{% if b.button_link contains '://' %}{{ b.button_link }}{% else %}{{ b.button_link | relative_url }}{% endif %}">{{ b.button_text }} <span class="arr">→</span></a>{% endif %}
     </div>
   </div>
-  {% include ticker.html items=set.ticker class="tape-ticker" %}
-  {%- if b.facts and b.facts.size > 0 %}
-  <ul class="hero-facts">
+  {% if set.show_ticker != false %}{% include ticker.html items=set.ticker class="tape-ticker" %}{% endif %}
+  {%- if b.show_facts != false and b.facts and b.facts.size > 0 %}
+  {%- capture facts %}
     {%- for f in b.facts %}
+    {%- if f.link and f.link != "" %}{% capture shown %}{% include nav-shown.html link=f.link %}{% endcapture %}{% if shown != "yes" %}{% continue %}{% endif %}{% endif %}
     {%- capture inner %}<span class="fact-label">{{ f.label }}</span><span class="fact-value">{{ f.value }}</span>{% endcapture %}
     <li>{% if f.link and f.link != "" %}<a href="{% if f.link contains '://' %}{{ f.link }}{% else %}{{ f.link | relative_url }}{% endif %}">{{ inner }}<span class="arr">→</span></a>{% else %}{{ inner }}{% endif %}</li>
     {%- endfor %}
+  {%- endcapture %}
+  {%- if facts contains "<li>" %}
+  <ul class="hero-facts">{{ facts }}
   </ul>
+  {%- endif %}
   {%- endif %}
 </header>
 {%- endif -%}

@@ -29,14 +29,17 @@
 <header class="masthead">
   <nav class="nav" aria-label="Main">
     <a class="brand" href="{{ '/' | relative_url }}">{% include lockup.html class="brand-lockup" title=s.site_name %}</a>
-    <ul class="nav-links">
+    {%- capture nav_items %}
       {%- for item in s.nav %}
       {%- capture shown %}{% include nav-shown.html link=item.link %}{% endcapture %}{% if shown != "yes" %}{% continue %}{% endif %}
       <li><a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}"{% if item.link == page.permalink %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
       {%- endfor %}
-    </ul>
-    {% if s.nav_button_text and s.nav_button_text != "" %}<a class="nav-cta" href="{% if s.nav_button_link contains '://' %}{{ s.nav_button_link }}{% else %}{{ s.nav_button_link | default: '/#passes' | relative_url }}{% endif %}">{{ s.nav_button_text }}</a>{% endif %}
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    {%- endcapture %}
+    {%- assign has_nav = false %}{% if nav_items contains "<li>" %}{% assign has_nav = true %}{% endif %}
+    {% if has_nav %}<ul class="nav-links">{{ nav_items }}
+    </ul>{% endif %}
+    {% if s.show_nav_button != false and s.nav_button_text and s.nav_button_text != "" %}<a class="nav-cta" href="{% if s.nav_button_link contains '://' %}{{ s.nav_button_link }}{% else %}{{ s.nav_button_link | default: '/#passes' | relative_url }}{% endif %}">{{ s.nav_button_text }}</a>{% endif %}
+    {% if has_nav %}<button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>{% endif %}
   </nav>
 </header>
 
